@@ -14,7 +14,7 @@
 | :--- | :--- | :--- |
 | **Người 1 (N1)** | Trần Đại Phát | Mô hình hóa (`vehicle.py`, `state.py`), đọc/kiểm tra dữ liệu (`parser.py`, `validator.py`), Game Engine (`engine.py`), thuật toán `bfs.py` |
 | **Người 2 (N2)** | Bành Phát Thịnh | Thuật toán `dfs.py`, `ucs.py`, `astar.py`, hàm đánh giá `heuristic.py` và chứng minh tính admissible |
-| **Người 3 (N3)** | *(Đang cập nhật)* | CLI `main.py`, bộ test (`tests/`), tích hợp `verify_solution`, benchmark & biểu đồ (`experiments/`), `outputs/` |
+| **Người 3 (N3)** | *(Trần Gia Bảo)* | CLI `main.py`, bộ test (`tests/`), tích hợp `verify_solution`, benchmark & biểu đồ (`experiments/`), `outputs/` |
 
 ---
 
