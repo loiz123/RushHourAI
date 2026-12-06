@@ -6,8 +6,8 @@
 
 ## 1. Giới thiệu nhóm thực hiện
 
-- **Thời gian thực hiện:** 02/12/2026 – 21/12/2026
-- **Repository:** https://github.com/loiz123/introAI
+- **Thời gian thực hiện:** 02/12/2026 – 13/12/2026
+- **Repository:** https://github.com/loiz123/RushHourAI
 - **Ngôn ngữ:** Python
 
 | Vai trò | Thành viên | Phụ trách chính |
@@ -39,7 +39,7 @@ RushHourAI/
 │   ├── engine.py               # actions(), result(), is_goal(), verify_solution()
 │   ├── search_utils.py         # SearchLimits, SearchResult, action_cost(), ResourceTracker
 │   └── algorithms/
-│       ├── bfs.py              # Breadth-First Search (N1 - đang hoàn thiện)
+│       ├── bfs.py              # Breadth-First Search (N1)
 │       ├── dfs.py              # Depth-First Search chống chu trình & giới hạn độ sâu (N2)
 │       ├── ucs.py              # Uniform Cost Search với heapq & đa chế độ cost (N2)
 │       ├── astar.py            # A* Search hỗ trợ h(s) và h=0 (N2)
@@ -48,6 +48,7 @@ RushHourAI/
 │   ├── sample_spec.json        # Cấu hình mẫu từ đề P01
 │   ├── test_engine.py          # Unit test engine, parser, validator (6 tests)
 │   ├── test_search_utils.py    # Unit test search_utils (3 tests)
+│   ├── test_bfs.py             # Unit test BFS & đối chiếu 4 solver (6 tests)
 │   └── test_n2_algorithms.py   # Unit test DFS, UCS, A*, Heuristic (7 tests)
 ├── docs/                       # Tài liệu tổng hợp tiến độ & kế hoạch
 ├── experiments/                # Kết quả đối chiếu & benchmark (sẽ cập nhật ở GĐ 3)
@@ -87,4 +88,4 @@ Từ thư mục `RushHourAI/`, chạy toàn bộ unit test hiện có:
 python -m unittest discover -s tests -v
 ```
 
-Trạng thái hiện tại: **16/16 unit tests PASSED** (bao gồm engine, validator, parser, search_utils, DFS, UCS, A* và heuristic).
+Trạng thái hiện tại: **22/22 unit tests PASSED** (bao gồm engine, validator, parser, search_utils, BFS, DFS, UCS, A* và heuristic).

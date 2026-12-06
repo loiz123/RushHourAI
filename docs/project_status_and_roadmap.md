@@ -6,7 +6,7 @@ Tài liệu tổng hợp dựa trên `P01.pdf`, `P01 Rush Hour — Gantt Chart &
 
 ## 1. Khả năng chạy hiện tại
 - **Chạy qua CLI (`main.py`) / GUI:** Chưa chạy được (`main.py` đang trống, chưa có GUI).
-- **Chạy qua Python API & Unit tests:** Đã chạy được phần engine và 3 thuật toán của Người 2 (`dfs`, `ucs`, `astar`) với **16/16 unit tests PASSED** (`python -m unittest discover -s tests -v`).
+- **Chạy qua Python API & Unit tests:** Đã chạy được phần engine và đủ cả 4 thuật toán (`bfs`, `dfs`, `ucs`, `astar`) với **22/22 unit tests PASSED** (`python -m unittest discover -s tests -v`).
 
 ---
 
@@ -18,7 +18,8 @@ Tài liệu tổng hợp dựa trên `P01.pdf`, `P01 Rush Hour — Gantt Chart &
 - `Source/validator.py`, `Source/parser.py`: `validate_puzzle`, `parse_puzzle`, `load_puzzle` (hỗ trợ bảng 6x6, 7x7 và kiểm tra lỗi `INVALID`).
 - `Source/engine.py`: `Action`, `is_goal`, `build_grid`, `actions` (tie-breaking cố định), `result`, `verify_solution`.
 - `Source/search_utils.py`: `SearchLimits`, `SearchResult`, `action_cost` (`uniform`, `distance`, `vehicle_length`), `reconstruct_path`, `ResourceTracker` (`TIMEOUT`, `OUT_OF_MEMORY`).
-- `tests/test_engine.py` (6 tests), `tests/test_search_utils.py` (3 tests), `tests/sample_spec.json`.
+- `Source/algorithms/bfs.py`: BFS dùng `collections.deque`, `visited`, `reconstruct_path`, đếm `expanded`/`generated`, kiểm tra `TIMEOUT`/`OUT_OF_MEMORY`.
+- `tests/test_engine.py` (6 tests), `tests/test_search_utils.py` (3 tests), `tests/test_bfs.py` (6 tests, gồm đối chiếu 4 solver & edge cases), `tests/sample_spec.json`.
 
 ### Phần Người 2 (Bành Phát Thịnh)
 - `Source/algorithms/heuristic.py`: `blocking_cars_heuristic` ($h = 1 + \text{số xe chắn trực tiếp } X$, $h(\text{goal}) = 0$) và `zero_heuristic` ($h = 0$).
@@ -32,8 +33,7 @@ Tài liệu tổng hợp dựa trên `P01.pdf`, `P01 Rush Hour — Gantt Chart &
 ## 3. Những gì CẦN LÀM TIẾP
 
 ### Người 1 (Trần Đại Phát)
-- Cài đặt `Source/algorithms/bfs.py` (FIFO, `visited`, truy vết, đếm `expanded`/`generated`, kiểm tra `TIMEOUT`/`OUT_OF_MEMORY`).
-- Viết `tests/test_bfs.py`.
+- *(Đã hoàn thành toàn bộ phần code & unit test)*
 - Viết báo cáo phần Tổng quan, Mô hình hóa (`State`, `Action`, `Result`, `Goal`), Validator, Engine, BFS và chuẩn bị slide (~4 phút).
 
 ### Người 2 (Bành Phát Thịnh)
@@ -55,7 +55,7 @@ Tài liệu tổng hợp dựa trên `P01.pdf`, `P01 Rush Hour — Gantt Chart &
 - Hoàn thiện `README.md` (schema JSON, lệnh chạy tái lập thí nghiệm từ đầu, benchmark, link video) và `requirements.txt`.
 - Viết báo cáo phần bộ test, benchmark, biểu đồ, giới hạn, kết luận và chuẩn bị slide (~5 phút).
 
-### Cả nhóm (Deadline: 21/12/2026)
+### Cả nhóm (Deadline: 13/12/2026)
 - Ghép `Report.pdf` (10–15 trang không tính phụ lục), soát đủ nội dung bắt buộc, phân công đóng góp từng thành viên, khai báo sử dụng AI và tài liệu tham khảo.
 - Làm Slide thuyết trình (15 phút) và chuẩn bị Demo (3–5 phút, chạy tối thiểu 3 test tăng dần độ khó có trace thuật toán rõ ràng).
 - *(Tùy chọn +10% điểm cộng):* GUI trực quan, tương tác và phát lại bước tìm kiếm — chỉ thực hiện sau khi phần bắt buộc ổn định.
