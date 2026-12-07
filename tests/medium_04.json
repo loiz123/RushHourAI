@@ -1,0 +1,13 @@
+{
+  "size": 7,
+  "target": "X",
+  "exit": {"edge": "right", "row": 3},
+  "vehicles": [
+    {"id": "X", "orientation": "H", "row": 3, "col": 1, "length": 2},
+    {"id": "A", "orientation": "V", "row": 1, "col": 3, "length": 3},
+    {"id": "B", "orientation": "H", "row": 4, "col": 3, "length": 2},
+    {"id": "C", "orientation": "V", "row": 3, "col": 5, "length": 3},
+    {"id": "D", "orientation": "H", "row": 0, "col": 2, "length": 3},
+    {"id": "E", "orientation": "H", "row": 6, "col": 2, "length": 3}
+  ]
+}
