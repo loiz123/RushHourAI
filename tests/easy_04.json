@@ -1,0 +1,11 @@
+{
+  "size": 6,
+  "target": "X",
+  "exit": {"edge": "right", "row": 2},
+  "vehicles": [
+    {"id": "X", "orientation": "H", "row": 2, "col": 0, "length": 2},
+    {"id": "A", "orientation": "V", "row": 1, "col": 2, "length": 2},
+    {"id": "B", "orientation": "V", "row": 2, "col": 4, "length": 3},
+    {"id": "C", "orientation": "H", "row": 0, "col": 1, "length": 3}
+  ]
+}

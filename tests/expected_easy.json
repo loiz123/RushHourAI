@@ -1,0 +1,6 @@
+{
+  "easy_01": {"status": "SOLVED", "min_actions": 2, "min_cost_uniform": 2, "min_cost_distance": 4},
+  "easy_02": {"status": "SOLVED", "min_actions": 3, "min_cost_uniform": 3, "min_cost_distance": 6},
+  "easy_03": {"status": "SOLVED", "min_actions": 4, "min_cost_uniform": 4, "min_cost_distance": 7},
+  "easy_04": {"status": "SOLVED", "min_actions": 5, "min_cost_uniform": 5, "min_cost_distance": 9}
+}
