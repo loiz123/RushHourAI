@@ -1,0 +1,15 @@
+{
+  "test_case": "unsolvable_01.json",
+  "algorithm": "BFS",
+  "status": "UNSOLVABLE",
+  "actions": [],
+  "total_cost": 0,
+  "path_length": 0,
+  "expanded": 6,
+  "generated": 5,
+  "runtime_ms": 0.289,
+  "peak_memory_mb": 0.0062,
+  "cost_mode": "uniform",
+  "verified": false,
+  "verify_message": "N/A"
+}

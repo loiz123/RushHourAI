@@ -1,0 +1,56 @@
+{
+  "test_case": "medium_04.json",
+  "algorithm": "ASTAR",
+  "status": "SOLVED",
+  "actions": [
+    {
+      "vehicle": "C",
+      "action": "SLIDE",
+      "to": [
+        0,
+        5
+      ],
+      "steps": 3
+    },
+    {
+      "vehicle": "D",
+      "action": "SLIDE",
+      "to": [
+        0,
+        0
+      ],
+      "steps": 2
+    },
+    {
+      "vehicle": "A",
+      "action": "SLIDE",
+      "to": [
+        0,
+        3
+      ],
+      "steps": 1
+    },
+    {
+      "vehicle": "X",
+      "action": "SLIDE",
+      "to": [
+        3,
+        5
+      ],
+      "steps": 4
+    },
+    {
+      "vehicle": "X",
+      "action": "EXIT"
+    }
+  ],
+  "total_cost": 5,
+  "path_length": 5,
+  "expanded": 58,
+  "generated": 409,
+  "runtime_ms": 14.512,
+  "peak_memory_mb": 0.2198,
+  "cost_mode": "uniform",
+  "verified": true,
+  "verify_message": "OK"
+}

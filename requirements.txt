@@ -1,0 +1,3 @@
+# Core solver, CLI, tests, and experiments/run_experiments.py use Python 3.10+ standard library only.
+# Optional (only required to regenerate PNG charts via experiments/plot_charts.py):
+pillow>=10.0.0

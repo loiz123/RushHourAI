@@ -8,13 +8,13 @@
 
 - **Thời gian thực hiện:** 02/12/2026 – 13/12/2026
 - **Repository:** https://github.com/loiz123/RushHourAI
-- **Ngôn ngữ:** Python
+- **Ngôn ngữ:** Python 3.10+ (thư viện chuẩn cho toàn bộ solver/CLI/test; `pillow` tùy chọn để vẽ lại biểu đồ PNG)
 
 | Vai trò | Thành viên | Phụ trách chính |
 | :--- | :--- | :--- |
 | **Người 1 (N1)** | Trần Đại Phát | Mô hình hóa (`vehicle.py`, `state.py`), đọc/kiểm tra dữ liệu (`parser.py`, `validator.py`), Game Engine (`engine.py`), thuật toán `bfs.py` |
 | **Người 2 (N2)** | Bành Phát Thịnh | Thuật toán `dfs.py`, `ucs.py`, `astar.py`, hàm đánh giá `heuristic.py` và chứng minh tính admissible |
-| **Người 3 (N3)** | *(Trần Gia Bảo)* | CLI `main.py`, bộ test (`tests/`), tích hợp `verify_solution`, benchmark & biểu đồ (`experiments/`), `outputs/` |
+| **Người 3 (N3)** | Trần Gia Bảo | CLI `main.py`, bộ test (`tests/`), tích hợp `verify_solution`, benchmark & biểu đồ (`experiments/`), `outputs/` |
 
 ---
 
@@ -32,29 +32,40 @@
 ```text
 RushHourAI/
 ├── Source/
-│   ├── vehicle.py              # VehicleSpec, BoardSpec (chuẩn hóa thứ tự ID)
-│   ├── state.py                # State bất biến & canonical_key()
-│   ├── validator.py            # Kiểm tra schema & luật hợp lệ (INVALID)
-│   ├── parser.py               # Đọc & parse JSON thành (BoardSpec, State)
-│   ├── engine.py               # actions(), result(), is_goal(), verify_solution()
-│   ├── search_utils.py         # SearchLimits, SearchResult, action_cost(), ResourceTracker
+│   ├── vehicle.py                     # VehicleSpec, BoardSpec (chuẩn hóa thứ tự ID)
+│   ├── state.py                       # State bất biến & canonical_key()
+│   ├── validator.py                   # Kiểm tra schema & luật hợp lệ (INVALID)
+│   ├── parser.py                      # Đọc & parse JSON thành (BoardSpec, State)
+│   ├── engine.py                      # actions(), result(), is_goal(), verify_solution()
+│   ├── search_utils.py                # SearchLimits, SearchResult, action_cost(), ResourceTracker
 │   └── algorithms/
-│       ├── bfs.py              # Breadth-First Search (N1)
-│       ├── dfs.py              # Depth-First Search chống chu trình & giới hạn độ sâu (N2)
-│       ├── ucs.py              # Uniform Cost Search với heapq & đa chế độ cost (N2)
-│       ├── astar.py            # A* Search hỗ trợ h(s) và h=0 (N2)
-│       └── heuristic.py        # blocking_cars_heuristic & zero_heuristic (N2)
+│       ├── bfs.py                     # Breadth-First Search (N1)
+│       ├── dfs.py                     # Depth-First Search chống chu trình & giới hạn độ sâu (N2)
+│       ├── ucs.py                     # Uniform Cost Search với heapq & đa chế độ cost (N2)
+│       ├── astar.py                   # A* Search hỗ trợ h(s) và h=0 (N2)
+│       └── heuristic.py               # blocking_cars_heuristic & zero_heuristic (N2)
 ├── tests/
-│   ├── sample_spec.json        # Cấu hình mẫu từ đề P01
-│   ├── test_engine.py          # Unit test engine, parser, validator (6 tests)
-│   ├── test_search_utils.py    # Unit test search_utils (3 tests)
-│   ├── test_bfs.py             # Unit test BFS & đối chiếu 4 solver (6 tests)
-│   └── test_n2_algorithms.py   # Unit test DFS, UCS, A*, Heuristic (7 tests)
-├── docs/                       # Tài liệu tổng hợp tiến độ & kế hoạch
-├── experiments/                # Kết quả đối chiếu & benchmark (sẽ cập nhật ở GĐ 3)
-├── outputs/                    # Kết quả JSON chạy từ CLI (sẽ cập nhật ở GĐ 2–3)
-├── main.py                     # CLI chạy thuật toán (N3 - đang hoàn thiện)
-└── requirements.txt            # Thư viện phụ thuộc
+│   ├── sample_spec.json               # Cấu hình mẫu từ đề P01
+│   ├── easy_01..04.json               # 4 test dễ (kèm expected_easy.json)
+│   ├── medium_01..04.json             # 4 test trung bình
+│   ├── hard_01..04.json               # 4 test khó
+│   ├── unsolvable_01..02.json         # 2 test vô nghiệm (đã xác nhận bằng BFS)
+│   ├── invalid_01..02.json            # 2 test sai luật/schema (INVALID)
+│   ├── run_all_tests.py               # Chạy kiểm chứng toàn bộ 16 test case
+│   ├── test_engine.py                 # Unit test engine, parser, validator (6 tests)
+│   ├── test_search_utils.py           # Unit test search_utils (3 tests)
+│   ├── test_bfs.py                    # Unit test BFS & đối chiếu 4 solver (6 tests)
+│   └── test_n2_algorithms.py          # Unit test DFS, UCS, A*, Heuristic (7 tests)
+├── experiments/
+│   ├── run_experiments.py             # Chạy benchmark tự động 5 cấu hình x 3 cost_mode
+│   ├── results.csv                    # Bảng số liệu 225 lượt chạy (15 test hợp lệ x 15 cấu hình)
+│   ├── n2_verification_notes.md       # Bảng đối chiếu tối ưu BFS/UCS/A*/DFS
+│   ├── plot_charts.py                 # Script vẽ 4 biểu đồ PNG từ results.csv
+│   └── chart_*.png                    # 4 biểu đồ so sánh phục vụ báo cáo & slide
+├── outputs/                           # Các file JSON kết quả mẫu xuất từ main.py
+├── docs/                              # Tài liệu tổng hợp tiến độ & kế hoạch
+├── main.py                            # CLI chạy thuật toán & xác minh lời giải
+└── requirements.txt                   # Thư viện phụ thuộc
 ```
 
 ---
@@ -80,12 +91,75 @@ RushHourAI/
 
 ---
 
-## 5. Chạy kiểm thử hiện tại
+## 5. Hướng dẫn cài đặt & chạy chương trình
 
-Từ thư mục `RushHourAI/`, chạy toàn bộ unit test hiện có:
+Toàn bộ solver, CLI, unit test và script thực nghiệm chỉ dùng **thư viện chuẩn Python 3.10+**. Nếu muốn vẽ lại biểu đồ PNG:
 
 ```bash
-python -m unittest discover -s tests -v
+pip install -r requirements.txt
 ```
 
-Trạng thái hiện tại: **22/22 unit tests PASSED** (bao gồm engine, validator, parser, search_utils, BFS, DFS, UCS, A* và heuristic).
+### 5.1. Chạy giải từng bài qua CLI (`main.py`)
+
+```bash
+# Giải bằng BFS (mặc định cost_mode = uniform, tự động lưu JSON vào outputs/)
+python main.py --input tests/easy_01.json --algo BFS
+
+# Giải bằng A* với blocking_cars_heuristic
+python main.py --input tests/medium_04.json --algo ASTAR
+
+# Giải bằng A* tắt heuristic (h = 0) để đối chứng với UCS
+python main.py --input tests/medium_04.json --algo ASTAR --no-heuristic
+
+# Giải bằng UCS với chế độ chi phí theo khoảng cách trượt
+python main.py --input tests/hard_02.json --algo UCS --cost-mode distance
+
+# Giải bằng DFS tùy chỉnh giới hạn độ sâu và thời gian
+python main.py --input tests/easy_02.json --algo DFS --max-depth 80 --timeout 30
+```
+
+Các tham số hỗ trợ: `--input/-i`, `--algo/-a` (`BFS|DFS|UCS|ASTAR`), `--cost-mode/-c` (`uniform|distance|vehicle_length`), `--no-heuristic`, `--output/-o`, `--timeout/-t`, `--mem-limit/-m`, `--max-depth/-d`.
+
+### 5.2. Chạy kiểm thử
+
+```bash
+# Bộ unit test (22/22 PASSED)
+python -m unittest discover -s tests -v
+
+# Bộ kiểm thử tích hợp 16 test case (easy, medium, hard, unsolvable, invalid)
+python tests/run_all_tests.py
+```
+
+### 5.3. Tái lập thực nghiệm & biểu đồ
+
+```bash
+# Chạy lại toàn bộ 225 lượt benchmark và cập nhật experiments/results.csv + n2_verification_notes.md
+python experiments/run_experiments.py
+
+# Vẽ lại 4 biểu đồ PNG vào experiments/
+python experiments/plot_charts.py
+```
+
+---
+
+## 6. Tóm tắt kết quả thực nghiệm
+
+Chạy trên **17 file test** (15 hợp lệ + 2 `INVALID`) × 5 cấu hình (`BFS`, `DFS`, `UCS`, `ASTAR_H`, `ASTAR_H0`) × 3 `cost_mode`:
+
+- **Tổng lượt chạy:** **225/225** (`195 SOLVED`, `30 UNSOLVABLE`), **`0` lỗi `INVALID_SOLUTION`**, **`0` `TIMEOUT` / `OUT_OF_MEMORY`**.
+- **`BFS ≡ UCS` (`uniform`):** Khớp 100% về `status`, `path_length` và `total_cost` trên cả 15 test hợp lệ.
+- **`A*(h)` vs `UCS` / `A*(h=0)`:** Luôn giữ nguyên chi phí tối ưu trên cả 3 `cost_mode` và giảm mạnh số node mở rộng (`expanded`) — ví dụ trên `hard_04.json` (`uniform`) giảm từ `3,610` xuống `46` node (~98.7%), `medium_04.json` giảm từ `2,414` xuống `58` node (~97.6%).
+- **`UCS` theo 3 chế độ chi phí:** Trên `hard_02.json` (`uniform`: 20 bước / cost 20 vs `distance`: 21 bước / cost 35) và `hard_03.json` (`uniform`: 11 bước / cost 11 vs `distance`: 12 bước / cost 20) thể hiện rõ sự khác biệt giữa tối ưu số bước và tối ưu tổng quãng đường trượt.
+- **`DFS`:** Giải được cả 13 bài có nghiệm nhưng lời giải không tối ưu (nhiều bài `medium`/`hard` lên tới 80 bước do chạm `max_depth`).
+
+Chi tiết xem tại [experiments/results.csv](experiments/results.csv), [experiments/n2_verification_notes.md](experiments/n2_verification_notes.md) và các biểu đồ:
+- `experiments/chart_expanded_uniform.png`
+- `experiments/chart_runtime_uniform.png`
+- `experiments/chart_total_cost_uniform.png`
+- `experiments/chart_cost_modes_ucs.png`
+
+---
+
+## 7. Video Demo
+
+- **Link video demo:** *(Cập nhật link trước khi nộp)*
