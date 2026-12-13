@@ -176,4 +176,4 @@ Chi tiết xem tại [experiments/results.csv](experiments/results.csv), [experi
 
 ## 7. Video Demo
 
-- **Link video demo:** *(Cập nhật link trước khi nộp)*
+- **Link video demo:** https://drive.google.com/drive/folders/1YTZUSIBOtPr2woxeNZT97Ycu6v4VMifu?usp=sharing
