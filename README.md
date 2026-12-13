@@ -63,7 +63,6 @@ RushHourAI/
 │   ├── plot_charts.py                 # Script vẽ 4 biểu đồ PNG từ results.csv
 │   └── chart_*.png                    # 4 biểu đồ so sánh phục vụ báo cáo & slide
 ├── outputs/                           # Các file JSON kết quả mẫu xuất từ main.py
-├── docs/                              # Tài liệu tổng hợp tiến độ & kế hoạch
 ├── main.py                            # CLI chạy thuật toán & xác minh lời giải
 └── requirements.txt                   # Thư viện phụ thuộc
 ```

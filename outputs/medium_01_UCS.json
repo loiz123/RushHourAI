@@ -1,0 +1,56 @@
+{
+  "test_case": "medium_01.json",
+  "algorithm": "UCS",
+  "status": "SOLVED",
+  "actions": [
+    {
+      "vehicle": "C",
+      "action": "SLIDE",
+      "to": [
+        0,
+        4
+      ],
+      "steps": 2
+    },
+    {
+      "vehicle": "B",
+      "action": "SLIDE",
+      "to": [
+        3,
+        3
+      ],
+      "steps": 1
+    },
+    {
+      "vehicle": "A",
+      "action": "SLIDE",
+      "to": [
+        3,
+        2
+      ],
+      "steps": 3
+    },
+    {
+      "vehicle": "X",
+      "action": "SLIDE",
+      "to": [
+        2,
+        4
+      ],
+      "steps": 4
+    },
+    {
+      "vehicle": "X",
+      "action": "EXIT"
+    }
+  ],
+  "total_cost": 11,
+  "path_length": 5,
+  "expanded": 141,
+  "generated": 162,
+  "runtime_ms": 14.536,
+  "peak_memory_mb": 0.0747,
+  "cost_mode": "distance",
+  "verified": true,
+  "verify_message": "OK"
+}
