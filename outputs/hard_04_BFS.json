@@ -1,0 +1,65 @@
+{
+  "test_case": "hard_04.json",
+  "algorithm": "BFS",
+  "status": "SOLVED",
+  "actions": [
+    {
+      "vehicle": "D",
+      "action": "SLIDE",
+      "to": [
+        3,
+        2
+      ],
+      "steps": 2
+    },
+    {
+      "vehicle": "H",
+      "action": "SLIDE",
+      "to": [
+        5,
+        1
+      ],
+      "steps": 1
+    },
+    {
+      "vehicle": "E",
+      "action": "SLIDE",
+      "to": [
+        3,
+        3
+      ],
+      "steps": 1
+    },
+    {
+      "vehicle": "J",
+      "action": "SLIDE",
+      "to": [
+        0,
+        5
+      ],
+      "steps": 1
+    },
+    {
+      "vehicle": "X",
+      "action": "SLIDE",
+      "to": [
+        2,
+        4
+      ],
+      "steps": 4
+    },
+    {
+      "vehicle": "X",
+      "action": "EXIT"
+    }
+  ],
+  "total_cost": 6,
+  "path_length": 6,
+  "expanded": 3610,
+  "generated": 5874,
+  "runtime_ms": 784.385,
+  "peak_memory_mb": 3.3003,
+  "cost_mode": "uniform",
+  "verified": true,
+  "verify_message": "OK"
+}

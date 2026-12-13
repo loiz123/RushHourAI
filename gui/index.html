@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi" data-pack="neon-instrument">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rush Hour AI — Search &amp; Heuristic Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+  <link rel="stylesheet" href="scene.css">
+</head>
+<body>
+  <main id="app" data-ga-world>
+    <!-- Ready Overlay -->
+    <section id="ready-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="ready-title">
+      <div class="overlay-card">
+        <div class="overlay-top">
+          <span class="pill accent">P01 · RUSH HOUR AI</span>
+          <button type="button" class="ga-button small" id="ready-lang-btn">EN</button>
+        </div>
+        <h1 id="ready-title"></h1>
+        <p id="ready-subtitle" class="muted"></p>
+        <div class="ready-rules" id="ready-rules"></div>
+        <div class="overlay-actions">
+          <button type="button" class="ga-button primary" id="start-btn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="overlay-card compact">
+        <h2 id="pause-title"></h2>
+        <p id="pause-note" class="muted"></p>
+        <div class="overlay-actions">
+          <button type="button" class="ga-button primary" id="resume-btn"></button>
+          <button type="button" class="ga-button" id="restart-level-btn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaign Complete Overlay -->
+    <section id="end-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="end-title" hidden>
+      <div class="overlay-card">
+        <span class="pill success" id="end-badge"></span>
+        <h2 id="end-title"></h2>
+        <p id="end-summary" class="muted"></p>
+        <div id="end-recap" class="recap-grid"></div>
+        <div class="overlay-actions">
+          <button type="button" class="ga-button primary" id="play-again-btn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Header / HUD -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1 id="hud-title">Rush Hour AI</h1>
+          <p id="level-title" class="level-sub"></p>
+        </div>
+      </div>
+      <nav id="level-tabs" aria-label="Levels"></nav>
+      <div class="top-controls">
+        <select id="test-picker" class="ga-select" aria-label="Load test from tests/"></select>
+        <button type="button" class="ga-button small" id="import-json-btn">Import JSON</button>
+        <input type="file" id="json-file-input" accept=".json,application/json" hidden>
+        <select id="cost-mode-select" class="ga-select" aria-label="Cost mode">
+          <option value="uniform">cost: uniform</option>
+          <option value="distance">cost: distance</option>
+          <option value="vehicle_length">cost: vehicle_length</option>
+        </select>
+        <span class="pill cost-pill" id="cost-mode-pill" hidden></span>
+        <span class="pill score-pill" id="score-pill"></span>
+        <button type="button" class="ga-button small" id="lang-btn"></button>
+        <button type="button" class="ga-button small" id="pause-btn"></button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <section id="workspace">
+      <!-- Left: Interactive 6x6 Board -->
+      <div class="panel board-panel">
+        <div class="panel-head">
+          <span class="phase-tag" id="phase1-tag"></span>
+          <p id="level-brief" class="brief-text"></p>
+        </div>
+
+        <div class="board-stage">
+          <div class="board-frame">
+            <div id="grid-coords-top" class="coords-top"></div>
+            <div class="board-mid">
+              <div id="grid-coords-left" class="coords-left"></div>
+              <div id="board" class="board" role="application" aria-label="Rush Hour 6x6 Board">
+                <div id="board-cells" class="board-cells"></div>
+                <div id="board-targets" class="board-targets"></div>
+                <div id="board-vehicles" class="board-vehicles"></div>
+              </div>
+              <div id="exit-lane" class="exit-lane">
+                <button type="button" id="exit-btn" class="exit-gate" disabled>
+                  <span>EXIT</span>
+                  <span class="exit-arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-controls">
+          <button type="button" class="ga-button small" id="undo-btn"></button>
+          <button type="button" class="ga-button small" id="reset-btn"></button>
+          <button type="button" class="ga-button small" id="hint-btn"></button>
+          <button type="button" class="ga-button small warn" id="unsolvable-btn"></button>
+          <button type="button" class="ga-button small ghost" id="skip-phase-btn"></button>
+        </div>
+        <div id="feedback-bar" class="feedback-bar" aria-live="polite"></div>
+      </div>
+
+      <!-- Right: Live Telemetry + Phase 2 Solver Dispatch -->
+      <div class="side-col">
+        <!-- Live g / h / f Telemetry -->
+        <section class="panel telemetry-panel">
+          <div class="panel-head row-head">
+            <h2 id="telemetry-heading"></h2>
+            <span class="pill" id="moves-pill"></span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="m-label">g(n)</span>
+              <strong class="m-val" id="val-g">0</strong>
+              <span class="m-sub" id="sub-g"></span>
+            </div>
+            <div class="metric amber">
+              <span class="m-label">h(n)</span>
+              <strong class="m-val" id="val-h">0</strong>
+              <span class="m-sub" id="sub-h"></span>
+            </div>
+            <div class="metric accent">
+              <span class="m-label">f(n) = g + h</span>
+              <strong class="m-val" id="val-f">0</strong>
+              <span class="m-sub" id="sub-f"></span>
+            </div>
+          </div>
+          <p class="heuristic-explain" id="heuristic-explain"></p>
+        </section>
+
+        <!-- Phase 2: Solver Dispatch & Comparison -->
+        <section class="panel dispatch-panel" id="dispatch-panel">
+          <div class="panel-head row-head">
+            <span class="phase-tag" id="phase2-tag"></span>
+            <span class="pill" id="budget-pill"></span>
+          </div>
+          <p id="dispatch-prompt" class="brief-text"></p>
+
+          <div id="algo-buttons" class="algo-grid"></div>
+
+          <div id="dispatch-result" class="dispatch-result" hidden>
+            <div id="verdict-banner" class="verdict-banner"></div>
+            <div class="table-wrap">
+              <table class="cmp-table">
+                <thead>
+                  <tr>
+                    <th id="th-algo"></th>
+                    <th id="th-status"></th>
+                    <th id="th-steps"></th>
+                    <th id="th-cost"></th>
+                    <th id="th-expanded"></th>
+                    <th id="th-generated">Gen</th>
+                    <th id="th-time">Time</th>
+                    <th id="th-ram">RAM</th>
+                    <th id="th-verified">Check</th>
+                  </tr>
+                </thead>
+                <tbody id="cmp-body"></tbody>
+              </table>
+            </div>
+            <p id="takeaway-box" class="takeaway-box"></p>
+            <div class="dispatch-actions">
+              <button type="button" class="ga-button small" id="replay-btn"></button>
+              <button type="button" class="ga-button primary" id="next-level-btn"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="shell.js"></script>
+</body>
+</html>

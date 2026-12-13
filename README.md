@@ -63,6 +63,8 @@ RushHourAI/
 │   ├── plot_charts.py                 # Script vẽ 4 biểu đồ PNG từ results.csv
 │   └── chart_*.png                    # 4 biểu đồ so sánh phục vụ báo cáo & slide
 ├── outputs/                           # Các file JSON kết quả mẫu xuất từ main.py
+├── gui/                               # Giao diện web tương tác (Game-Anything neon-instrument)
+├── gui.py                             # Khởi chạy server cục bộ mở GUI tương tác trên trình duyệt
 ├── main.py                            # CLI chạy thuật toán & xác minh lời giải
 └── requirements.txt                   # Thư viện phụ thuộc
 ```
@@ -138,6 +140,19 @@ python experiments/run_experiments.py
 # Vẽ lại 4 biểu đồ PNG vào experiments/
 python experiments/plot_charts.py
 ```
+
+### 5.4. Chạy giao diện đồ họa tương tác (`gui.py` — điểm cộng tùy chọn)
+
+```bash
+python gui.py
+# Tùy chọn đổi cổng: python gui.py --port 8080
+```
+
+Trình duyệt sẽ mở giao diện tương tác (mặc định tiếng Việt, thêm `?lang=en` cho tiếng Anh), kết nối trực tiếp với bộ giải Python `Source/` qua API cục bộ:
+- **Import JSON & chọn 17 bộ test có sẵn** (hỗ trợ cả bàn cờ `6×6` và `7×7`, tự kiểm tra đầu vào bằng `Source/validator.py` và hiển thị rõ lỗi `INVALID`).
+- **Tương tác trực tiếp & theo dõi `g(n)`, `h(n)`, `f(n)`:** kéo/trượt xe (hoặc phím mũi tên), chọn cả 3 chế độ chi phí (`uniform`, `distance`, `vehicle_length`), tô sáng xe chắn trực tiếp.
+- **Chạy đối chiếu 5 cấu hình thuật toán thật (`BFS`, `DFS`, `UCS`, `A*(h)`, `A*(h=0)`):** hiển thị đủ 7 chỉ số (`status`, `steps`, `cost`, `expanded`, `generated`, `runtime_ms`, `peak_memory_mb`) kèm trạng thái xác minh `verify_solution` và **phát lại từng bước lời giải** trên bàn cờ.
+- Chỉ dùng thư viện chuẩn Python, không cần cài Node/npm.
 
 ---
 
