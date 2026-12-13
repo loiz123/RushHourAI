@@ -12,6 +12,7 @@ from Source.search_utils import SearchLimits
 from Source.validator import ValidationError
 
 TEST_SUITE: list[tuple[str, str]] = [
+    ("tests/sample_spec.json", "SOLVED"),
     ("tests/easy_01.json", "SOLVED"),
     ("tests/easy_02.json", "SOLVED"),
     ("tests/easy_03.json", "SOLVED"),

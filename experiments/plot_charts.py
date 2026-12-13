@@ -191,17 +191,17 @@ def main() -> None:
         value_fmt="{:.1f}",
     )
 
-    # 3. Solution cost / length (uniform: Optimal vs DFS)
+    # 3. Solution length in steps (uniform: Optimal vs DFS)
     draw_grouped_bar_chart(
         EXP_DIR / "chart_total_cost_uniform.png",
-        "Solution Length / Total Cost: Optimal (BFS/UCS/A*) vs DFS (uniform)",
-        "Steps / Cost",
+        "Solution Length (Steps): Optimal (BFS/UCS/A*) vs DFS (uniform)",
+        "Steps (path_length)",
         cases,
         [
-            ("BFS", "BFS", [float(rows[(c, "BFS", "uniform")]["total_cost"]) for c in cases]),
-            ("UCS", "UCS", [float(rows[(c, "UCS", "uniform")]["total_cost"]) for c in cases]),
-            ("ASTAR_H", "A*(h)", [float(rows[(c, "ASTAR_H", "uniform")]["total_cost"]) for c in cases]),
-            ("DFS", "DFS", [float(rows[(c, "DFS", "uniform")]["total_cost"]) for c in cases]),
+            ("BFS", "BFS", [float(rows[(c, "BFS", "uniform")]["path_length"]) for c in cases]),
+            ("UCS", "UCS", [float(rows[(c, "UCS", "uniform")]["path_length"]) for c in cases]),
+            ("ASTAR_H", "A*(h)", [float(rows[(c, "ASTAR_H", "uniform")]["path_length"]) for c in cases]),
+            ("DFS", "DFS", [float(rows[(c, "DFS", "uniform")]["path_length"]) for c in cases]),
         ],
     )
 

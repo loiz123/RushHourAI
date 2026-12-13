@@ -51,7 +51,7 @@ RushHourAI/
 │   ├── hard_01..04.json               # 4 test khó
 │   ├── unsolvable_01..02.json         # 2 test vô nghiệm (đã xác nhận bằng BFS)
 │   ├── invalid_01..02.json            # 2 test sai luật/schema (INVALID)
-│   ├── run_all_tests.py               # Chạy kiểm chứng toàn bộ 16 test case
+│   ├── run_all_tests.py               # Chạy kiểm chứng toàn bộ 17 test case
 │   ├── test_engine.py                 # Unit test engine, parser, validator (6 tests)
 │   ├── test_search_utils.py           # Unit test search_utils (3 tests)
 │   ├── test_bfs.py                    # Unit test BFS & đối chiếu 4 solver (6 tests)
@@ -126,7 +126,7 @@ Các tham số hỗ trợ: `--input/-i`, `--algo/-a` (`BFS|DFS|UCS|ASTAR`), `--c
 # Bộ unit test (22/22 PASSED)
 python -m unittest discover -s tests -v
 
-# Bộ kiểm thử tích hợp 16 test case (easy, medium, hard, unsolvable, invalid)
+# Bộ kiểm thử tích hợp 17 test case (sample_spec, easy, medium, hard, unsolvable, invalid)
 python tests/run_all_tests.py
 ```
 
@@ -148,7 +148,7 @@ Chạy trên **17 file test** (15 hợp lệ + 2 `INVALID`) × 5 cấu hình (`B
 
 - **Tổng lượt chạy:** **225/225** (`195 SOLVED`, `30 UNSOLVABLE`), **`0` lỗi `INVALID_SOLUTION`**, **`0` `TIMEOUT` / `OUT_OF_MEMORY`**.
 - **`BFS ≡ UCS` (`uniform`):** Khớp 100% về `status`, `path_length` và `total_cost` trên cả 15 test hợp lệ.
-- **`A*(h)` vs `UCS` / `A*(h=0)`:** Luôn giữ nguyên chi phí tối ưu trên cả 3 `cost_mode` và giảm mạnh số node mở rộng (`expanded`) — ví dụ trên `hard_04.json` (`uniform`) giảm từ `3,610` xuống `46` node (~98.7%), `medium_04.json` giảm từ `2,414` xuống `58` node (~97.6%).
+- **`A*(h)` vs `UCS` / `A*(h=0)`:** Luôn giữ nguyên chi phí tối ưu trên cả 3 `cost_mode` và cắt giảm số node mở rộng (`expanded`) dao động từ `0%` (`easy_01.json`: 5 vs 5) đến `98.7%` (`hard_04.json`: 3,610 xuống 46 node) ở chế độ `uniform` (trên các bài nhiều xe chắn gián tiếp như `hard_02.json` giảm `10.0%` và `hard_03.json` giảm `35.7%`).
 - **`UCS` theo 3 chế độ chi phí:** Trên `hard_02.json` (`uniform`: 20 bước / cost 20 vs `distance`: 21 bước / cost 35) và `hard_03.json` (`uniform`: 11 bước / cost 11 vs `distance`: 12 bước / cost 20) thể hiện rõ sự khác biệt giữa tối ưu số bước và tối ưu tổng quãng đường trượt.
 - **`DFS`:** Giải được cả 13 bài có nghiệm nhưng lời giải không tối ưu (nhiều bài `medium`/`hard` lên tới 80 bước do chạm `max_depth`).
 
